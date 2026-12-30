@@ -1813,7 +1813,7 @@ function heroBtn(){const k=me.k,b=document.createElement('button');b.type='butto
   await Promise.all([...Object.entries(A.maps).map(async([k,s])=>IMG[k]=await load(s)),...Object.entries(A.heroes).map(async([k,s])=>IMG[k]=await load(s)),...Object.entries(A.creatures).flatMap(([k,l])=>l.map(async(c,i)=>IMG[k+i]=await load(c.src)))]);
   SND.begin();heroBtn();for(const k of ['ask','open','setb'])$('#'+k).prepend(icon(k));$('#setb').onclick=openSet;for(const d of document.querySelectorAll('#care,#news,#dex'))new MutationObserver(()=>dress(d)).observe(d,{childList:true});$('#close').append(icon('x'));
   const bk=$('#book'),sh=$('#sheet');
-  $('#ask').onclick=()=>log.hold?openHold():openQuests();$('#dexb').onclick=openDex;$('#dex').addEventListener('close',()=>cv.focus({preventScroll:true}));$('#gate').onclick=cross;$('#open').onclick=()=>openMap();
+  $('#ask').onclick=()=>log.hold?openHold():openQuests();$('#dexb').onclick=()=>openDex();$('#dex').addEventListener('close',()=>cv.focus({preventScroll:true}));$('#gate').onclick=cross;$('#open').onclick=()=>openMap();
   $('#care').addEventListener('close',slots);$('#close').onclick=()=>bk.close();
   bk.addEventListener('close',()=>{cv.focus({preventScroll:true})});
   for(const r in A.world)load(A.world[r]).then(i=>WORLD[r]=i);
